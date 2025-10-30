@@ -1,0 +1,28 @@
+@model IEnumerable<OnlineVehicleParkingSystem.Models.Slot>
+@{
+    ViewData["Title"] = "Available Slots";
+}
+<div class="col-md-8 mx-auto mt-4">
+    <h2 class="mb-4">Book A Slot</h2>
+    <table class="table table-bordered table-striped">
+        <thead class="bg-primary text-warning">
+            <tr>
+                <th>Slot Number</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var slot in Model) {
+                <tr>
+                    <td>@slot.SlotNumber</td>
+                    <td>
+                        <form asp-action="Book" method="post">
+                            <input type="hidden" name="slotId" value="@slot.Id" />
+                            <button type="submit" class="btn btn-warning">Book</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

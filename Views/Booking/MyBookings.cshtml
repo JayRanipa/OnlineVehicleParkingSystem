@@ -1,0 +1,25 @@
+@model IEnumerable<dynamic>
+@{
+    ViewData["Title"] = "My Bookings";
+}
+<div class="col-md-8 mx-auto mt-4">
+    <h2 class="mb-4">My Bookings</h2>
+    <table class="table table-bordered table-striped">
+        <thead class="bg-primary text-warning">
+            <tr>
+                <th>Booking Id</th>
+                <th>Slot</th>
+                <th>Booked At</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var booking in Model) {
+                <tr>
+                    <td>@booking.Id</td>
+                    <td>@booking.SlotNumber</td>
+                    <td>@booking.BookedAt</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,19 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+    var isAdmin = Context.Session.GetString("IsAdmin") == "True";
+    var userId = Context.Session.GetInt32("UserId");
+}
+<div class="container text-center">
+    <h1 class="display-4">Welcome to ParkEasy!</h1>
+    <p class="lead">Easily find, book, and manage vehicle parking slots online.</p>
+    @if (userId == null) {
+        <a class="btn btn-primary" asp-controller="Account" asp-action="Login">Login</a>
+        <a class="btn btn-warning" asp-controller="Account" asp-action="Register">Register</a>
+    } else if (isAdmin) {
+        <a class="btn btn-primary" asp-controller="Admin" asp-action="Slots">Manage Slots</a>
+        <a class="btn btn-warning" asp-controller="Admin" asp-action="Bookings">View All Bookings</a>
+    } else {
+        <a class="btn btn-primary" asp-controller="Booking" asp-action="Available">Book A Slot</a>
+        <a class="btn btn-warning" asp-controller="Booking" asp-action="MyBookings">My Bookings</a>
+    }
+</div>
